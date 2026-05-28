@@ -1,0 +1,14 @@
+unmanaged implementation in class zbp_3285_r_class unique;
+strict ( 2 );
+
+define behavior for Z3285_R_CLASS alias Class
+//late numbering
+lock master
+authorization master ( instance )
+etag master AllElements
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly : update ) ClassID;
+}

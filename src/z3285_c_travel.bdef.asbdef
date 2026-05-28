@@ -1,0 +1,35 @@
+projection;
+strict ( 2 );
+
+use draft;
+
+define behavior for Z3285_C_TRAVEL //alias <alias_name>
+use etag
+{
+  use create;
+  use update;
+  //  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+  use action Resume;
+
+  use action cancel_travel;
+
+  use action checkCustomer;
+  use action adjustDuration;
+
+  use association _TravelItem { create; with draft; }
+
+}
+
+define behavior for Z3285_C_TRAVELITEM //alias alias
+use etag
+{
+  use update;
+  use delete;
+
+  use association _Travel { with draft; }
+}
